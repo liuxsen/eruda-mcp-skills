@@ -1,0 +1,162 @@
+{
+  "version": "1",
+  "updatedAt": "2026-03-28",
+  "publicBasePath": "/eruda-mcp",
+  "pathPrefixNote": "On the public test domain, prefix every browser URL below with publicBasePath. The live value is echoed on GET /api/ai/capabilities (same key). eruda-ai MCP HTTP may still use origin-root /api when ERUDA_MCP_ROOT_API_ALIAS=1.",
+  "workflow": {
+    "summary": "Dev operates H5 → eruda-ai WS uplink → eruda-mcp-server stores events; AI Agent uses eruda-ai MCP HTTP to read events and send commands. Install via npx skills add liuxsen/eruda-mcp-skills (eruda-mcp-workflow + eruda-mobile-inspect): workflow for wiring/triage, mobile-inspect SKILL for API/style/cookie after connected.",
+    "sessionData": "WebSocket uplink events → memory + data/event-logs/<date>/<sessionId>.jsonl",
+    "serverLogs": "Winston daily files under logs/ — use query_app_logs, not get_events",
+    "skills": [
+      {
+        "slug": "eruda-mcp-workflow",
+        "role": "wiring, MCP config, triage, query_app_logs; bundle includes eruda-mobile-inspect for encrypted API, style, cookie"
+      }
+    ]
+  },
+  "httpRoutes": [
+    {
+      "method": "GET",
+      "path": "/api/sessions",
+      "query": ["q", "connected"],
+      "description": "List debug sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/events",
+      "query": ["since", "before", "limit", "types", "q"],
+      "description": "Session uplink events; q is whitespace-token substring match"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions/:sessionId/events",
+      "description": "Clear session memory and JSONL"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/events/stream",
+      "description": "SSE live session events"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:sessionId/network",
+      "query": ["failedOnly"],
+      "description": "Native-HTTP pairs from console"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/:sessionId/commands",
+      "body": ["kind: eval|inspect|reload|navigate", "source", "selector", "index", "url"],
+      "description": "Downlink to connected browser"
+    },
+    {
+      "method": "GET",
+      "path": "/api/app-logs",
+      "query": ["limit", "level", "q"],
+      "description": "Relay Winston logs for today"
+    },
+    {
+      "method": "GET",
+      "path": "/api/app-logs/stream",
+      "description": "SSE tail app logs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/:slug/preview",
+      "query": ["path"],
+      "description": "Preview SKILL.md or a file under skills/<slug>/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "description": "List skills and skillPackage for npx skills add"
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills/:slug/install",
+      "query": ["agent"],
+      "description": "npx skills add command for a skill slug and agent CLI id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/capabilities",
+      "description": "This document as JSON"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/agents",
+      "description": "MCP + Skill install paths per AI agent (Cursor, Claude Code, Codex, etc.)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/onboarding",
+      "description": "Dashboard product tour steps and demo session id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/onboarding/demo/events",
+      "description": "Read-only demo session JSONL for onboarding"
+    }
+  ],
+  "mcpTools": [
+    {
+      "name": "list_sessions",
+      "http": "GET /api/sessions",
+      "when": "Pick connected sessionId",
+      "description": "List relay sessions (includes read-only demo h5-demo-tour when bundled).",
+      "dashboardTry": "Sessions page → h5-demo-tour",
+      "examplePrompt": "list_sessions then pick connected h5-… or demo h5-demo-tour"
+    },
+    {
+      "name": "get_events",
+      "http": "GET /api/sessions/:sessionId/events",
+      "params": ["sessionId", "since", "before", "limit", "types", "q"],
+      "when": "Console, errors, meta from device",
+      "description": "Session uplink events; q uses whitespace AND tokens like the Dashboard search box.",
+      "dashboardTry": "Demo session + search Native-HTTP guide",
+      "examplePrompt": "get_events sessionId=h5-demo-tour types=console q=guide/config limit=50"
+    },
+    {
+      "name": "get_network",
+      "http": "GET /api/sessions/:sessionId/network",
+      "params": ["sessionId", "failedOnly"],
+      "when": "Native-HTTP plaintext pairs",
+      "description": "Structured Native-HTTP input/output pairs extracted from console bundles.",
+      "dashboardTry": "Event type native-http → expand [Native-HTTP] rows",
+      "examplePrompt": "get_network sessionId=<id> failedOnly=false"
+    },
+    {
+      "name": "get_session_summary",
+      "http": "derived from events",
+      "when": "Quick triage error/network counts"
+    },
+    {
+      "name": "inspect_selector",
+      "http": "POST commands kind=inspect",
+      "when": "Layout/styles without arbitrary eval"
+    },
+    {
+      "name": "execute_script",
+      "http": "POST commands kind=eval",
+      "when": "Controlled page eval"
+    },
+    {
+      "name": "run_command",
+      "http": "POST commands reload|navigate",
+      "when": "Reproduce on device"
+    },
+    {
+      "name": "query_app_logs",
+      "http": "GET /api/app-logs",
+      "params": ["limit", "level", "q"],
+      "when": "Relay server-side Winston logs"
+    },
+    {
+      "name": "clear_session_events",
+      "http": "DELETE /api/sessions/:sessionId/events",
+      "params": ["sessionId"],
+      "when": "Reset polluted session buffer (confirm with user)",
+      "description": "Clears memory + JSONL for a live session; demo h5-demo-tour is read-only."
+    }
+  ]
+}

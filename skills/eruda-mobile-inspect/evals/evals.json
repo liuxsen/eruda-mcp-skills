@@ -1,0 +1,20 @@
+{
+  "skill_name": "eruda-mobile-inspect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "After submit on device the API may have failed; network is encrypted — parse request and response from eruda MCP, session demo",
+      "expected_output": "Markdown API table + plaintext sections; note get_events(console); redact secrets"
+    },
+    {
+      "id": 2,
+      "prompt": "On SSR onboarding page a button is covered on device — use MCP for computed styles on that button",
+      "expected_output": "inspect_selector rect/computed; contrast + one fix suggestion"
+    },
+    {
+      "id": 3,
+      "prompt": "Check whether WebView cookies are set; do not paste full session",
+      "expected_output": "cookie keys + count; no full tokens"
+    }
+  ]
+}

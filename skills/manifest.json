@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-28",
+  "skillPackage": "liuxsen/eruda-mcp-skills",
+  "skills": [
+    {
+      "slug": "eruda-mcp-workflow",
+      "name": "Eruda MCP workflow",
+      "description": "End-to-end wiring, MCP config, triage, and capability matrix; bundle includes mobile console inspection (encrypted API plaintext, layout, cookies · H5/SSR/WebView)",
+      "version": "1.0.3",
+      "bundleIncludes": [
+        {
+          "slug": "eruda-mobile-inspect",
+          "name": "Mobile console inspect",
+          "previewLabel": "Inspect"
+        }
+      ],
+      "mcpTools": [
+        "list_sessions",
+        "get_events",
+        "get_network",
+        "get_session_summary",
+        "query_app_logs",
+        "inspect_selector",
+        "execute_script",
+        "run_command",
+        "clear_session_events"
+      ]
+    }
+  ]
+}

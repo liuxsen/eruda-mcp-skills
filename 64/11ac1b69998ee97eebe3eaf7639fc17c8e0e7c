@@ -1,0 +1,43 @@
+skills/agents.json
+  s_26e651321025cc::t_2946ff5a980029 1-95
+skills/eruda-mcp-workflow/references/capabilities-summary.md
+  s_26e651321025cc::t_b509cec54703e3 1-24
+skills/eruda-mobile-inspect/evals/evals.json
+  s_26e651321025cc::t_57459bc79daed7 1-20
+skills/eruda-mobile-inspect/references/console-markers.md
+  s_26e651321025cc::t_de875567017c27 1-38
+skills/eruda-mobile-inspect/references/mcp-prereq.md
+  s_26e651321025cc::t_3f7f38d931024e 1-24
+skills/eruda-mobile-inspect/scripts/parse-console-api.mjs
+  s_26e651321025cc::t_29c3c047b8e298 1-181
+LICENSE
+  s_26e651321025cc::t_c9ff6c91864df6 1-21
+README.md
+  s_26e651321025cc::t_0d8c507d8a88c0 1-43
+skills/capabilities.json
+  s_26e651321025cc::t_624ea5bbc185d7 1-162
+skills/eruda-mcp-workflow/SKILL.md
+  s_26e651321025cc::t_f5b231adecc2ae 1-94
+skills/eruda-mcp-workflow/references/agent-platforms.md
+  s_26e651321025cc::t_7f4d40431f3cf8 1-25
+skills/eruda-mobile-inspect/SKILL.md
+  s_26e651321025cc::t_4f620eaf186f7b 1-130
+skills/manifest.json
+  s_26e651321025cc::t_b5531aec378d1d 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6411ac1b69998ee97eebe3eaf7639fc17c8e0e7c",
+  "prompts": {},
+  "sessions": {
+    "s_26e651321025cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "664841d3-36c3-44c7-94b3-7ca94ec6548b",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    }
+  }
+}

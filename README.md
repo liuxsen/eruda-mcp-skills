@@ -1,8 +1,8 @@
 # eruda-mcp-skills
 
-Agent skills for **eruda-mcp-server** + **@eruda-mcp/eruda-ai**: wiring, MCP triage, and mobile console inspection (API plaintext, layout, cookies).
+Agent skills for **eruda-server** (`@eruda-mcp/eruda-server`) + **@eruda-mcp/eruda-ai**: wiring, MCP triage, and mobile console inspection (API plaintext, layout, cookies).
 
-Test / dev only. Pair with a running relay (`@eruda-mcp/eruda-server` or local `eruda-mcp-server`).
+Test / dev only. Pair with a running relay (`npx @eruda-mcp/eruda-server` or local `eruda-server` repo).
 
 ## Install
 
@@ -25,18 +25,9 @@ List without installing:
 npx skills add liuxsen/eruda-mcp-skills --list
 ```
 
-## npm (version-locked skills)
+## eruda-server Dashboard
 
-Skills are also bundled inside `@eruda-mcp/eruda-server`. After installing that package:
-
-```bash
-npm install -D @eruda-mcp/eruda-server
-npx skills experimental_sync -a cursor -y
-```
-
-## Source of truth
-
-This repository is the canonical target for `npx skills add`. The same `skills/` tree is vendored in [eruda-mcp-server](https://github.com/liuxsen93/eruda-mcp-server) for the dashboard API and npm tarball; keep them in sync when you change SKILL content.
+The relay Dashboard `#/skills` page loads `manifest.json`, `capabilities.json`, `agents.json`, and SKILL previews from this repo via `raw.githubusercontent.com` (override with `ERUDA_MCP_SKILLS_*` on the server).
 
 ## License
 

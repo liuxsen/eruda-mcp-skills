@@ -1,15 +1,15 @@
 ---
 name: eruda-mcp-workflow
 description: >-
-  End-to-end eruda-mcp-server + eruda-ai MCP: list_sessions, get_events, query_app_logs,
+  End-to-end eruda-server + eruda-ai MCP: list_sessions, get_events, query_app_logs,
   downlink inspect/eval/reload. Route business debugging to eruda-mobile-inspect (encrypted
   API plaintext, layout, cookies). Use when the user mentions eruda relay, MCP disconnected,
-  server logs, empty session logs, or eruda-mcp-server capabilities.
+  server logs, empty session logs, or eruda-server capabilities.
 ---
 
 # Eruda MCP workflow (dev → AI → server → device)
 
-Download skills from **eruda-mcp-server Dashboard → `#/skills`**; capability catalog: **`GET /api/ai/capabilities`**.
+Download skills from **eruda-server Dashboard → `#/skills`**; capability catalog: **`GET /api/ai/capabilities`**.
 
 ## Install (skills CLI, two folders)
 
@@ -42,7 +42,7 @@ Replace `--agent cursor` with your client (`claude-code`, `codex`, `copilot`, `w
 ## Data flow
 
 1. Developer opens H5 with eruda-ai; Eruda → MCP → `wss://…/eruda-mcp/ws`.
-2. Bridge uplinks console/error/network over WebSocket; eruda-mcp-server stores JSONL + in-memory query.
+2. Bridge uplinks console/error/network over WebSocket; eruda-server stores JSONL + in-memory query.
 3. AI calls eruda-ai MCP (stdio) → HTTP **`/api/...`** for events or downlink commands (eval / inspect / reload).
 4. Relay Winston (`logs/app-*.log`) is **`query_app_logs`** only — not session `get_events`.
 

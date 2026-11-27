@@ -1,14 +1,18 @@
 {
   "version": 1,
   "updatedAt": "2026-03-28",
-  "note": "MCP stdio blocks are similar across clients; skill paths vary by platform. Machine-readable: GET /api/ai/agents",
+  "note": "NPM: @eruda-mcp/eruda-server (relay + MCP stdio), @eruda-mcp/eruda-ai (H5). Skills repo: liuxsen/eruda-mcp-skills. Machine-readable: GET /api/ai/agents",
+  "packages": {
+    "relayMcp": "@eruda-mcp/eruda-server",
+    "h5Client": "@eruda-mcp/eruda-ai",
+    "agentSkills": "liuxsen/eruda-mcp-skills"
+  },
   "mcpServerTemplate": {
-    "eruda-ai": {
+    "eruda-mcp": {
       "command": "npx",
-      "args": ["-y", "@liuxsen93/eruda-ai@latest", "mcp"],
+      "args": ["-y", "@eruda-mcp/eruda-server", "mcp"],
       "env": {
-        "ERUDA_AI_RELAY_URL": "http://127.0.0.1:3080",
-        "ERUDA_AI_RELAY_TOKEN": "dev"
+        "ERUDA_AI_RELAY_URL": "http://127.0.0.1:3080"
       }
     }
   },
@@ -18,8 +22,8 @@
       "name": "Cursor",
       "skillsCliAgent": "cursor",
       "mcpConfigPath": "~/.cursor/mcp.json",
-      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-ai\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
-      "mcpNote": "Multi-root workspaces: prefer user-level ~/.cursor/mcp.json; use npx -y, not repo-relative node_modules.",
+      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
+      "mcpNote": "Multi-root workspaces: prefer user-level ~/.cursor/mcp.json; use npx -y, not repo-relative node_modules. Remote relay: ERUDA_AI_RELAY_SPAWN=off. Alternative: @eruda-mcp/eruda-ai + args [mcp] + ERUDA_AI_RELAY_SPAWN=server.",
       "skillPaths": {
         "project": [".cursor/skills/<slug>/"],
         "user": ["~/.cursor/skills/<slug>/"]
@@ -31,7 +35,7 @@
       "name": "Claude Code",
       "skillsCliAgent": "claude-code",
       "mcpConfigPath": "~/.claude.json (mcpServers)",
-      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-ai\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
+      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
       "mcpNote": "Project-level .mcp.json if your team uses it. Restart CLI after changes.",
       "skillPaths": {
         "project": [".claude/skills/<slug>/"],
@@ -44,8 +48,8 @@
       "name": "Codex",
       "skillsCliAgent": "codex",
       "mcpConfigPath": "Codex MCP config (user/project — see official docs)",
-      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-ai\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
-      "mcpNote": "When sharing .agents/skills with Trellis, MCP eruda-ai must still be configured separately.",
+      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
+      "mcpNote": "When sharing .agents/skills with Trellis, MCP eruda-mcp must still be configured separately.",
       "skillPaths": {
         "project": [".agents/skills/<slug>/", ".codex/skills/<slug>/"],
         "user": ["~/.codex/skills/<slug>/"]
@@ -57,7 +61,7 @@
       "name": "VS Code Copilot",
       "skillsCliAgent": "copilot",
       "mcpConfigPath": ".vscode/mcp.json or VS Code user MCP config",
-      "mcpConfigExample": "{\n  \"servers\": {\n    \"eruda-ai\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
+      "mcpConfigExample": "{\n  \"servers\": {\n    \"eruda-mcp\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
       "mcpNote": "Field name may be servers or mcpServers depending on VS Code version; see current Copilot MCP docs.",
       "skillPaths": {
         "project": [".github/skills/<slug>/", ".vscode/skills/<slug>/"],
@@ -70,7 +74,7 @@
       "name": "Windsurf",
       "skillsCliAgent": "windsurf",
       "mcpConfigPath": "~/.codeium/windsurf/mcp_config.json",
-      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-ai\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
+      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
       "mcpNote": "Reload MCP in Cascade; same relay URL as Cursor.",
       "skillPaths": {
         "project": [".windsurf/skills/<slug>/"],
@@ -83,7 +87,7 @@
       "name": "Shared .agents",
       "skillsCliAgent": "codex",
       "mcpConfigPath": "Per IDE/CLI MCP documentation",
-      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-ai\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@liuxsen93/eruda-ai@latest\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\",\n        \"ERUDA_AI_RELAY_TOKEN\": \"dev\"\n      }\n    }\n  }\n}",
+      "mcpConfigExample": "{\n  \"mcpServers\": {\n    \"eruda-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@eruda-mcp/eruda-server\", \"mcp\"],\n      \"env\": {\n        \"ERUDA_AI_RELAY_URL\": \"http://127.0.0.1:3080\"\n      }\n    }\n  }\n}",
       "mcpNote": "Gemini CLI, ZCode, Trellis monorepos often use .agents/skills; MCP is not installed with skills alone.",
       "skillPaths": {
         "project": [".agents/skills/<slug>/"],

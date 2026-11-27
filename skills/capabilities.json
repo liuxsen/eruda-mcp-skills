@@ -4,7 +4,7 @@
   "publicBasePath": "/eruda-mcp",
   "pathPrefixNote": "On the public test domain, prefix every browser URL below with publicBasePath. The live value is echoed on GET /api/ai/capabilities (same key). eruda-ai MCP HTTP may still use origin-root /api when ERUDA_MCP_ROOT_API_ALIAS=1.",
   "workflow": {
-    "summary": "Dev operates H5 → eruda-ai WS uplink → eruda-mcp-server stores events; AI Agent uses eruda-ai MCP HTTP to read events and send commands. Install via npx skills add liuxsen/eruda-mcp-skills (eruda-mcp-workflow + eruda-mobile-inspect): workflow for wiring/triage, mobile-inspect SKILL for API/style/cookie after connected.",
+    "summary": "Dev operates H5 → eruda-ai WS uplink → eruda-server stores events; AI Agent uses eruda-ai MCP HTTP to read events and send commands. Install via npx skills add liuxsen/eruda-mcp-skills (eruda-mcp-workflow + eruda-mobile-inspect): workflow for wiring/triage, mobile-inspect SKILL for API/style/cookie after connected.",
     "sessionData": "WebSocket uplink events → memory + data/event-logs/<date>/<sessionId>.jsonl",
     "serverLogs": "Winston daily files under logs/ — use query_app_logs, not get_events",
     "skills": [

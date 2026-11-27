@@ -7,7 +7,7 @@
       "slug": "eruda-mcp-workflow",
       "name": "Eruda MCP workflow",
       "description": "End-to-end wiring, MCP config, triage, and capability matrix; bundle includes mobile console inspection (encrypted API plaintext, layout, cookies · H5/SSR/WebView)",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "bundleIncludes": [
         {
           "slug": "eruda-mobile-inspect",

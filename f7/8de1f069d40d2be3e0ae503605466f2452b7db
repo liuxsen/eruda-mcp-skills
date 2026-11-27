@@ -1,0 +1,46 @@
+skills/eruda-mobile-inspect/references/mcp-prereq.md
+  s_49681934dc239b::t_e50f7982a4b5a9 10
+  s_26e651321025cc::t_3240eff2b27245 7
+skills/agents.json
+  s_49681934dc239b::t_103c4b2c80816e 4-9,11,13,15,25-26,38,51-52,64,77,90
+skills/eruda-mcp-workflow/SKILL.md
+  s_26e651321025cc::t_3701056c5e5b68 7
+  s_26e651321025cc::t_1c1e54a7c5c9f2 45
+  s_26e651321025cc::t_f8507ca0344873 12
+  s_26e651321025cc::t_76751db1055851 4
+README.md
+  s_26e651321025cc::t_79078b6c3f5407 30
+  s_26e651321025cc::t_6606a471c632bf 28
+  s_26e651321025cc::t_c447918dda655d 3,5
+skills/eruda-mcp-workflow/references/agent-platforms.md
+  s_26e651321025cc::t_beb332742a1c87 1
+  s_49681934dc239b::t_e97bdf702d2b40 7
+skills/manifest.json
+  s_49681934dc239b::t_f8fdf4d4eb67b2 10
+skills/capabilities.json
+  s_26e651321025cc::t_1248fd47a9492f 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f78de1f069d40d2be3e0ae503605466f2452b7db",
+  "prompts": {},
+  "sessions": {
+    "s_26e651321025cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "664841d3-36c3-44c7-94b3-7ca94ec6548b",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    },
+    "s_49681934dc239b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "13077ebc-b508-4e7c-b8c3-244b9b53057b",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    }
+  }
+}

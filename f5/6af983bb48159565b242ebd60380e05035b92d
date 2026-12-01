@@ -1,0 +1,55 @@
+skills/eruda-mobile-performance/references/mcp-prereq.md
+  s_a7cf9021d5ed7c::t_804ae42a63a2c0 1-22
+skills/manifest.json
+  s_a7cf9021d5ed7c::t_8948b69e08035f 3
+  s_a7cf9021d5ed7c::t_61bb5352b09ddc 9-10,16-20
+skills/eruda-mobile-performance/scripts/aggregate-performance.mjs
+  s_a7cf9021d5ed7c::t_cce0d80a06cfbe 1-216
+skills/eruda-mobile-performance/SKILL.md
+  s_a7cf9021d5ed7c::t_298d7cf2c32f44 1-75,77-126
+  s_a7cf9021d5ed7c::t_c58dca7fd020b3 76
+skills/eruda-mobile-performance/references/collect-long-tasks.js
+  s_a7cf9021d5ed7c::t_eb0b639210fa28 1-37
+skills/eruda-mobile-performance/evals/evals.json
+  s_a7cf9021d5ed7c::t_d1d724018315d1 1-20
+README.md
+  s_a7cf9021d5ed7c::t_dcc52665b11492 3
+  s_a7cf9021d5ed7c::t_713eb03cd290be 12
+  s_a7cf9021d5ed7c::t_2052973b0cf349 19
+skills/agents.json
+  s_a7cf9021d5ed7c::t_dae46dec361b1c 83
+  s_a7cf9021d5ed7c::t_39b4d90fc18116 3
+  s_a7cf9021d5ed7c::t_cb306becbb8335 57
+  s_a7cf9021d5ed7c::t_3fb8acb18f0a5c 96
+  s_a7cf9021d5ed7c::t_57904d33f1f9a0 70
+  s_a7cf9021d5ed7c::t_1f66d48fdfd40c 44
+  s_a7cf9021d5ed7c::t_d135aaa75b48f0 31
+skills/capabilities.json
+  s_a7cf9021d5ed7c::t_436a1b02484003 13
+  s_a7cf9021d5ed7c::t_3c720ab4dab8d8 7
+  s_a7cf9021d5ed7c::t_b2c15106483281 3
+skills/eruda-mobile-performance/references/performance-thresholds.md
+  s_a7cf9021d5ed7c::t_70eb37cda33444 1-40
+skills/eruda-mcp-workflow/SKILL.md
+  s_a7cf9021d5ed7c::t_648e9b008cf919 20
+  s_a7cf9021d5ed7c::t_fef94a0a54e3ca 29,33-44
+  s_a7cf9021d5ed7c::t_9492fb216d7056 6-7
+skills/eruda-mobile-performance/references/collect-page-timing.js
+  s_a7cf9021d5ed7c::t_e8f1d019c85724 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f56af983bb48159565b242ebd60380e05035b92d",
+  "prompts": {},
+  "sessions": {
+    "s_a7cf9021d5ed7c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b34d2820-b03f-41dc-8a91-8399e2831e53",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    }
+  }
+}

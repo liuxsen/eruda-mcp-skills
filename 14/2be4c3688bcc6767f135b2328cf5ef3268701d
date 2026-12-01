@@ -1,0 +1,52 @@
+skills/eruda-mobile-inspect/SKILL.md
+  s_0d769864ceea5d::t_e1ab678cd36a9f 4-6,10,12,14,16,18,20-22,24,26,28-30,32,36,38,40,43,45,49,51-52,54-55,57-58,61,63-64,71,73-74,76,78-79,83,85-86,96,98-99,103,105,116-117,121,123-125,127,129
+skills/capabilities.json
+  s_987592c2c0deb0::t_1a514f4c931f5b 7
+  s_0d769864ceea5d::t_129201c1ec3f3d 67-68
+  s_987592c2c0deb0::t_fe2ca5cd58ea21 8
+skills/eruda-mcp-workflow/SKILL.md
+  s_0d769864ceea5d::t_49f517e7f9d3a4 4-7,10,12,14,16,22,24,26-28,30,32,34-41,43,45,47-50,52,54,56-60,62,64,66,68,70,72,74,76,78-84,86,88,90-91,93,95-97
+README.md
+  s_0d769864ceea5d::t_cced9731696155 33-34
+skills/manifest.json
+  s_0d769864ceea5d::t_1bfd0f6c6251f0 9,11-12,17-19,24-26
+skills/agents.json
+  s_987592c2c0deb0::t_8ba1dbb9194ab4 44
+  s_987592c2c0deb0::t_76e1363e390b2e 57
+  s_987592c2c0deb0::t_85b049660c8381 70
+  s_987592c2c0deb0::t_69ae16ac1b1777 31
+  s_987592c2c0deb0::t_b7a2ee03430eec 83
+  s_987592c2c0deb0::t_d48de059d3966e 96
+skills/eruda-mobile-performance/SKILL.md
+  s_0d769864ceea5d::t_a9776f9da7bb7b 4-6,10,12,14,16,18,20-22,24,26,28-33,37,39,42,44,46-49,51,53,55,57,59,61,63,68,70,72-73,81,83-84,86,88,91-92,94,98,100-102,104,108,110-113,117,119-122,124,126
+skills/eruda-mcp-workflow/SKILL.en.md
+  s_0d769864ceea5d::t_54e7692bff72ad 1-98
+skills/eruda-mobile-inspect/SKILL.en.md
+  s_0d769864ceea5d::t_52d2106a729343 1-130
+skills/eruda-mobile-performance/SKILL.en.md
+  s_0d769864ceea5d::t_5516e9345a264c 1-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "142be4c3688bcc6767f135b2328cf5ef3268701d",
+  "prompts": {},
+  "sessions": {
+    "s_0d769864ceea5d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "26c93d6f-0a50-4b8a-a81d-be78c85aec2d",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    },
+    "s_987592c2c0deb0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "805085e1-530d-42dd-9753-88be0da35684",
+        "model": "composer-2.5"
+      },
+      "human_author": "liujianhui01 <liujianhui01@weicai.com.cn>"
+    }
+  }
+}

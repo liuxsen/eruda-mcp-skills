@@ -1,0 +1,20 @@
+{
+  "skill_name": "eruda-mobile-performance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Login on test SSR feels slow — use eruda MCP to find slowest Native-HTTP and P95",
+      "expected_output": "Performance snapshot table; aggregate-performance; Native-first; top slow rows <= 10"
+    },
+    {
+      "id": 2,
+      "prompt": "After tap the OTP screen freezes briefly — check long tasks and overlapping slow APIs on device session",
+      "expected_output": "Jank mode + network mode; long task counts; serial chain hint if present"
+    },
+    {
+      "id": 3,
+      "prompt": "Cold open /ssr/login white screen — sample navigation timing via MCP",
+      "expected_output": "execute_script page timing snippet; DCL/load/paint row; no huge JSON dump"
+    }
+  ]
+}

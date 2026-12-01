@@ -3,7 +3,8 @@ name: eruda-mcp-workflow
 description: >-
   End-to-end eruda-server + eruda-ai MCP: list_sessions, get_events, query_app_logs,
   downlink inspect/eval/reload. Route business debugging to eruda-mobile-inspect (encrypted
-  API plaintext, layout, cookies). Use when the user mentions eruda relay, MCP disconnected,
+  API plaintext, layout, cookies) or eruda-mobile-performance (slow calls, jank, page timing).
+  Use when the user mentions eruda relay, MCP disconnected,
   server logs, empty session logs, or eruda-server capabilities.
 ---
 
@@ -16,7 +17,7 @@ Download skills from **eruda-server Dashboard → `#/skills`**; capability catal
 From the Dashboard **AI skills** page, copy the `npx skills add` command, or run:
 
 ```bash
-npx skills add liuxsen/eruda-mcp-skills --skill eruda-mcp-workflow eruda-mobile-inspect --agent cursor -y
+npx skills add liuxsen/eruda-mcp-skills --skill eruda-mcp-workflow eruda-mobile-inspect eruda-mobile-performance --agent cursor -y
 ```
 
 Replace `--agent cursor` with your client (`claude-code`, `codex`, `copilot`, `windsurf`, …). Add `-g` for user-level install. Local dev: use this repo path instead of `liuxsen/eruda-mcp-skills`.
@@ -25,19 +26,22 @@ Replace `--agent cursor` with your client (`claude-code`, `codex`, `copilot`, `w
 | --- | --- |
 | **`eruda-mcp-workflow/`** (this skill) | Wiring, MCP config, disconnected / empty logs, `query_app_logs` |
 | **`eruda-mobile-inspect/`** | After connected: **API plaintext**, **layout**, **cookies** (H5 / SSR / WebView) |
+| **`eruda-mobile-performance/`** | After connected: **slow Native/fetch**, **errors**, **page timing**, **jank** |
 
 ## Skill routing
 
-| User intent | This skill | **eruda-mobile-inspect** |
-| --- | --- | --- |
-| MCP / wss down, no session | Steps 1–4 | — |
-| relay 503, persistence, server crash | `query_app_logs` | — |
-| Session has logs but needs conclusions | `list_sessions` + skim | **API / Style / Cookie** modes |
-| Encrypted APIs, decrypted data, Native-HTTP | — | API mode |
-| Layout misalignment, selectors | — | Style mode |
-| Cookies / session present | — | Cookie mode |
+| User intent | This skill | **eruda-mobile-inspect** | **eruda-mobile-performance** |
+| --- | --- | --- | --- |
+| MCP / wss down, no session | Steps 1–4 | — | — |
+| relay 503, persistence, server crash | `query_app_logs` | — | — |
+| Session has logs but needs conclusions | `list_sessions` + skim | **API / Style / Cookie** modes | **Network / Page / Jank** modes |
+| Encrypted APIs, decrypted data, Native-HTTP | — | API mode | — |
+| Layout misalignment, selectors | — | Style mode | — |
+| Cookies / session present | — | Cookie mode | — |
+| Slow login, lag, white screen, P95 | — | — | Network / Page timing |
+| Frozen UI after tap, long tasks | — | — | Jank mode |
 
-**Order:** Confirm **connected** and fresh events here → then follow **eruda-mobile-inspect** for deliverables (tables, redaction; never dump full JSON pages).
+**Order:** Confirm **connected** and fresh events here → then follow **eruda-mobile-inspect** or **eruda-mobile-performance** for deliverables (tables, redaction; never dump full JSON pages).
 
 ## Data flow
 

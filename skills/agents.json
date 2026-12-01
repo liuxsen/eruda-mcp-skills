@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-03-28",
+  "updatedAt": "2026-12-01",
   "note": "NPM: @eruda-mcp/eruda-server (relay + MCP stdio), @eruda-mcp/eruda-ai (H5). Skills repo: liuxsen/eruda-mcp-skills. Machine-readable: GET /api/ai/agents",
   "packages": {
     "relayMcp": "@eruda-mcp/eruda-server",
@@ -28,7 +28,7 @@
         "project": [".cursor/skills/<slug>/"],
         "user": ["~/.cursor/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add (eruda-mcp-workflow + eruda-mobile-inspect); wiring @eruda-mcp-workflow, API/layout/cookies @eruda-mobile-inspect"
+      "skillInvoke": "npx skills add (workflow bundle); wiring @eruda-mcp-workflow, inspect @eruda-mobile-inspect, performance @eruda-mobile-performance"
     },
     {
       "id": "claude-code",
@@ -41,7 +41,7 @@
         "project": [".claude/skills/<slug>/"],
         "user": ["~/.claude/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add bundle; large tasks @eruda-mcp-workflow or @eruda-mobile-inspect"
+      "skillInvoke": "npx skills add bundle; @eruda-mcp-workflow / @eruda-mobile-inspect / @eruda-mobile-performance"
     },
     {
       "id": "codex",
@@ -54,7 +54,7 @@
         "project": [".agents/skills/<slug>/", ".codex/skills/<slug>/"],
         "user": ["~/.codex/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add — both SKILL.md files (workflow + mobile-inspect)"
+      "skillInvoke": "npx skills add — workflow bundle (inspect + performance SKILL.md)"
     },
     {
       "id": "vscode-copilot",
@@ -67,7 +67,7 @@
         "project": [".github/skills/<slug>/", ".vscode/skills/<slug>/"],
         "user": []
       },
-      "skillInvoke": "npx skills add — two SKILL.md folders; chat: wiring first, then mobile-inspect parsing"
+      "skillInvoke": "npx skills add — workflow bundle; wiring, inspect, or performance SKILL.md"
     },
     {
       "id": "windsurf",
@@ -80,7 +80,7 @@
         "project": [".windsurf/skills/<slug>/"],
         "user": ["~/.codeium/windsurf/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add — both folders; triage workflow then mobile-inspect"
+      "skillInvoke": "npx skills add — workflow bundle; triage then inspect or performance"
     },
     {
       "id": "shared-agents",
@@ -93,7 +93,7 @@
         "project": [".agents/skills/<slug>/"],
         "user": ["~/.agents/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add (project .agents/skills); wiring vs mobile-inspect SKILL.md"
+      "skillInvoke": "npx skills add (project .agents/skills); wiring vs inspect vs performance SKILL.md"
     }
   ]
 }

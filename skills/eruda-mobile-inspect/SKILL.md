@@ -1,90 +1,89 @@
 ---
 name: eruda-mobile-inspect
 description: >-
-  Use eruda-ai MCP to pull device console logs and parse H5/WebView API plaintext (Network
-  is often ciphertext), layout issues, and cookies. Use when the user mentions encrypted
-  APIs, decrypted data, Native-HTTP, console request params, mobile layout debug, cookie
-  session, device eruda, or MCP log inspection.
+  用 eruda-ai MCP 拉取真机 console，解析 H5/WebView API 明文（Network 常为密文）、布局问题与 Cookie。
+  用户提到加密 API、解密数据、Native-HTTP、console 请求参数、移动端布局、Cookie 会话、
+  真机 eruda 或 MCP 日志检视时使用。
 disable-model-invocation: true
 ---
 
-# Mobile debug · console inspection (eruda-ai MCP)
+# 移动端调试 · 控制台检视（eruda-ai MCP）
 
-Source: [eruda-mcp-skills](https://github.com/liuxsen/eruda-mcp-skills) — install with **`npx skills add liuxsen/eruda-mcp-skills`** (bundle includes this folder).
+来源：[eruda-mcp-skills](https://github.com/liuxsen/eruda-mcp-skills) — **`npx skills add liuxsen/eruda-mcp-skills`** 安装（套件含本目录）。
 
-**Part of the Eruda MCP workflow:** Install with **`eruda-mcp-workflow`**. For disconnect, missing session, or relay server logs → **eruda-mcp-workflow** first. This skill covers **after connected**: API / layout / cookie analysis.
+**Eruda MCP 工作流的一部分：** 与 **`eruda-mcp-workflow`** 一并安装。断连、无会话或 relay 服务端日志 → 先走 **eruda-mcp-workflow**。本 Skill 负责 **已连接后**：API / 布局 / Cookie 分析。
 
-## When to use
+## 何时使用
 
-| Need | Mode |
+| 需求 | 模式 |
 | --- | --- |
-| Plaintext request/response (in-app AES; Network unreadable) | **API mode** |
-| Element layout / styles | **Style mode** |
-| Cookies / session present | **Cookie mode** |
+| 明文请求/响应（应用内 AES；Network 不可读） | **API 模式** |
+| 元素布局 / 样式 | **Style 模式** |
+| Cookie / session 是否存在 | **Cookie 模式** |
 
-Tools and wiring: [references/mcp-prereq.md](references/mcp-prereq.md). Console conventions: [references/console-markers.md](references/console-markers.md).
+工具与接线：[references/mcp-prereq.md](references/mcp-prereq.md)。Console 约定：[references/console-markers.md](references/console-markers.md)。
 
-## Prerequisites
+## 前置条件
 
-1. `list_sessions` → pick a **connected** `sessionId`
-2. Ask the user to **reproduce** on device (otherwise no new console)
-3. `get_events`: `types=console`, `limit` 200–500; incremental `since` (max `ts` from last round); filter with `q`
+1. `list_sessions` → 选 **connected** 的 `sessionId`
+2. 请用户在真机上 **复现**（否则无新 console）
+3. `get_events`：`types=console`，`limit` 200–500；增量 `since`（上一轮最大 `ts`）；用 `q` 过滤
 
-Prefer **`get_network`** for Native-HTTP pairs; for legacy console use `parse-console-api.mjs` on `get_events` output.
+优先用 **`get_network`** 取 Native-HTTP 对；旧版 console 可对 `get_events` 输出跑 `parse-console-api.mjs`。
 
 ---
 
-## API mode (encrypted traffic)
+## API 模式（加密流量）
 
-### Deliverable template
+### 交付物模板
 
-Give **Markdown tables + one section per API** — never dump raw event pages:
+输出 **Markdown 表格 + 每个 API 一节** — 禁止整页原始事件：
 
 ```markdown
-# API snapshot · {sessionId} · {pageUrl if any}
+# API 快照 · {sessionId} · {pageUrl 如有}
 
-| Time | API | Business code | Summary |
+| 时间 | API | 业务码 | 摘要 |
 | --- | --- | --- | --- |
 | … | /api/… | 0 | … |
 
-## `{path or url}`
+## `{path 或 url}`
 
-### Request (plaintext)
-(JSON or table from request config / Native-HTTP input.params)
+### 请求（明文）
+（来自 request config / Native-HTTP input.params 的 JSON 或表）
 
-### Response (plaintext)
-(`decrypted data` / Native-HTTP output with `code`, `msg`, `data`)
+### 响应（明文）
+（`decrypted data` / Native-HTTP output 含 `code`、`msg`、`data`）
 
-### Notes
-(403 session, encrypt whitelist skip, etc.)
+### 备注
+（403 session、加密白名单跳过等）
 ```
 
-### Steps
+### 步骤
 
-1. `get_events` (console)
-2. Prefer the script:
+1. `get_events`（console）
+2. 优先用脚本：
 
 ```bash
 node .cursor/skills/eruda-mobile-inspect/scripts/parse-console-api.mjs \
   --stdin < events.json
 ```
 
-`events.json` is the full JSON from `get_events` (or `{ "events": [...] }` only).
+`events.json` 为 `get_events` 完整 JSON（或仅 `{ "events": [...] }`）。
 
-3. If the script misses rows, follow [console-markers.md](console-markers.md)
-4. **Redact:** session, tokens, phone, ID → truncate or `[redacted]`; only report presence/length for secrets
+3. 脚本缺行时按 [console-markers.md](console-markers.md)
+4. **脱敏：** session、token、手机、证件 → 截断或 `[redacted]`；密钥只报存在/长度
 
-### Recognition
+### 识别
 
-- **legacy axios** (`request config:` → `decrypted data:`)
-- **Native-HTTP groups** (SSR / composable): `[Native-HTTP]` → `input` / `output`
+- **legacy axios**（`request config:` → `decrypted data:`）
+- **Native-HTTP 分组**（SSR / composable）：`[Native-HTTP]` → `input` / `output`
 
 ---
 
-## Style mode
+## Style 模式
 
-1. Confirm selector or which control to inspect
-2. **`inspect_selector`** (preferred — no arbitrary eval):
+1. 确认选择器或要 inspect 的控件
+2. **`inspect_selector`**（优先 — 避免任意 eval）：
 
 ```json
 {
@@ -94,16 +93,16 @@ node .cursor/skills/eruda-mobile-inspect/scripts/parse-console-api.mjs \
 }
 ```
 
-Response includes `rect`, layout-related `computed`, `ancestors`, `children`, `stackAtCenter` (hit test / overlap), `matchCount` / `matchesPreview`.
+响应含 `rect`、布局相关 `computed`、`ancestors`、`children`、`stackAtCenter`（命中测试/遮挡）、`matchCount` / `matchesPreview`。
 
-3. Output: **intent vs actual computed** + one fix (class / token / safe area); if `stackAtCenter[0]` is not the target, explain occlusion
-4. Multiple matches: adjust `index` or use `matchesPreview`; fall back to `execute_script` if needed
+3. 输出：**意图 vs 实际 computed** + 一条修复（class / token / safe area）；若 `stackAtCenter[0]` 不是目标，说明遮挡
+4. 多匹配：调 `index` 或用 `matchesPreview`；必要时 `execute_script`
 
 ---
 
-## Cookie mode
+## Cookie 模式
 
-1. `execute_script`:
+1. `execute_script`：
 
 ```javascript
 return (() => {
@@ -114,17 +113,17 @@ return (() => {
 })()
 ```
 
-2. Bridge-backed session: only on non-prod with user consent; never paste full session strings in chat
-3. Cookie headers in `get_network` are often **redacted** by the relay — do not rely on network for cookie plaintext
+2. Bridge 会话：仅非生产且用户同意；聊天中禁止粘贴完整 session 串
+3. `get_network` 里 Cookie 头常被 relay **脱敏** — 勿依赖 network 取 Cookie 明文
 
 ---
 
-## Do not
+## 禁止
 
-- Invent API params without a live session
-- Show encrypted wire bodies as plaintext
-- Paste full JSON for more than 3 APIs in one reply (use tables + one expanded section)
+- 无 live 会话却编造 API 参数
+- 把加密线上文当明文展示
+- 单次回复超过 3 个 API 仍粘贴完整 JSON（用表格 + 单节展开）
 
-## Maintainer evals
+## 维护者 evals
 
-See `evals/evals.json` for sample user prompts.
+见 `evals/evals.json` 示例用户话术。

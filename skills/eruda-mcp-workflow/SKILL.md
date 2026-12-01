@@ -1,98 +1,97 @@
 ---
 name: eruda-mcp-workflow
 description: >-
-  End-to-end eruda-server + eruda-ai MCP: list_sessions, get_events, query_app_logs,
-  downlink inspect/eval/reload. Route business debugging to eruda-mobile-inspect (encrypted
-  API plaintext, layout, cookies) or eruda-mobile-performance (slow calls, jank, page timing).
-  Use when the user mentions eruda relay, MCP disconnected,
-  server logs, empty session logs, or eruda-server capabilities.
+  eruda-server + eruda-ai MCP 全链路：list_sessions、get_events、query_app_logs，
+  下行 inspect/eval/reload。业务排障分流到 eruda-mobile-inspect（加密 API 明文、布局、Cookie）
+  或 eruda-mobile-performance（慢请求、卡顿、页面计时）。
+  用户提到 eruda 中继、MCP 断连、服务端日志、会话无日志或 eruda-server 能力时使用。
 ---
 
-# Eruda MCP workflow (dev → AI → server → device)
+# Eruda MCP 工作流（开发 → AI → 服务端 → 真机）
 
-Download skills from **eruda-server Dashboard → `#/skills`**; capability catalog: **`GET /api/ai/capabilities`**.
+从 **eruda-server Dashboard → `#/skills`** 下载 Skill；能力目录：**`GET /api/ai/capabilities`**。
 
-## Install (skills CLI, two folders)
+## 安装（skills CLI，含多个目录）
 
-From the Dashboard **AI skills** page, copy the `npx skills add` command, or run:
+在 Dashboard **AI 技能**页复制 `npx skills add` 命令，或执行：
 
 ```bash
 npx skills add liuxsen/eruda-mcp-skills --skill eruda-mcp-workflow eruda-mobile-inspect eruda-mobile-performance --agent cursor -y
 ```
 
-Replace `--agent cursor` with your client (`claude-code`, `codex`, `copilot`, `windsurf`, …). Add `-g` for user-level install. Local dev: use this repo path instead of `liuxsen/eruda-mcp-skills`.
+将 `--agent cursor` 换成你的客户端（`claude-code`、`codex`、`copilot`、`windsurf` 等）。加 `-g` 可装到用户级。本地开发可用本仓库路径替代 `liuxsen/eruda-mcp-skills`。
 
-| Folder | Role |
+| 目录 | 职责 |
 | --- | --- |
-| **`eruda-mcp-workflow/`** (this skill) | Wiring, MCP config, disconnected / empty logs, `query_app_logs` |
-| **`eruda-mobile-inspect/`** | After connected: **API plaintext**, **layout**, **cookies** (H5 / SSR / WebView) |
-| **`eruda-mobile-performance/`** | After connected: **slow Native/fetch**, **errors**, **page timing**, **jank** |
+| **`eruda-mcp-workflow/`**（本 Skill） | 接线、MCP 配置、断连/空日志、`query_app_logs` |
+| **`eruda-mobile-inspect/`** | 已连接后：**API 明文**、**布局**、**Cookie**（H5 / SSR / WebView） |
+| **`eruda-mobile-performance/`** | 已连接后：**慢 Native/fetch**、**错误**、**页面计时**、**卡顿** |
 
-## Skill routing
+## Skill 分流
 
-| User intent | This skill | **eruda-mobile-inspect** | **eruda-mobile-performance** |
+| 用户意图 | 本 Skill | **eruda-mobile-inspect** | **eruda-mobile-performance** |
 | --- | --- | --- | --- |
-| MCP / wss down, no session | Steps 1–4 | — | — |
-| relay 503, persistence, server crash | `query_app_logs` | — | — |
-| Session has logs but needs conclusions | `list_sessions` + skim | **API / Style / Cookie** modes | **Network / Page / Jank** modes |
-| Encrypted APIs, decrypted data, Native-HTTP | — | API mode | — |
-| Layout misalignment, selectors | — | Style mode | — |
-| Cookies / session present | — | Cookie mode | — |
-| Slow login, lag, white screen, P95 | — | — | Network / Page timing |
-| Frozen UI after tap, long tasks | — | — | Jank mode |
+| MCP / wss 不通、无会话 | 步骤 1–4 | — | — |
+| relay 503、持久化、服务崩溃 | `query_app_logs` | — | — |
+| 有会话日志但要结论 | `list_sessions` + 扫一眼 | **API / Style / Cookie** 模式 | **Network / Page / Jank** 模式 |
+| 加密 API、解密数据、Native-HTTP | — | API 模式 | — |
+| 布局错位、选择器 | — | Style 模式 | — |
+| Cookie / session 是否存在 | — | Cookie 模式 | — |
+| 登录慢、卡顿、白屏、P95 | — | — | Network / Page 计时 |
+| 点击后界面冻结、长任务 | — | — | Jank 模式 |
 
-**Order:** Confirm **connected** and fresh events here → then follow **eruda-mobile-inspect** or **eruda-mobile-performance** for deliverables (tables, redaction; never dump full JSON pages).
+**顺序：** 在此确认 **已连接** 且有新事件 → 再按 **eruda-mobile-inspect** 或 **eruda-mobile-performance** 产出（表格、脱敏；禁止整页 JSON）。
 
-## Data flow
+## 数据流
 
-1. Developer opens H5 with eruda-ai; Eruda → MCP → `wss://…/eruda-mcp/ws`.
-2. Bridge uplinks console/error/network over WebSocket; eruda-server stores JSONL + in-memory query.
-3. AI calls eruda-ai MCP (stdio) → HTTP **`/api/...`** for events or downlink commands (eval / inspect / reload).
-4. Relay Winston (`logs/app-*.log`) is **`query_app_logs`** only — not session `get_events`.
+1. 开发者打开带 eruda-ai 的 H5；Eruda → MCP → `wss://…/eruda-mcp/ws`。
+2. Bridge 经 WebSocket 上行 console/error/network；eruda-server 写 JSONL + 内存查询。
+3. AI 通过 eruda-ai MCP（stdio）→ HTTP **`/api/...`** 拉事件或下行命令（eval / inspect / reload）。
+4. Relay Winston（`logs/app-*.log`）仅用于 **`query_app_logs`** — 不是会话 `get_events`。
 
-## Triage order
+## 分诊顺序
 
-| Step | Action | If it fails |
+| 步骤 | 动作 | 失败时 |
 | --- | --- | --- |
-| 1 | `list_sessions`, pick `connected: true` | Check wss URL, LAN IP, connect in Eruda first |
-| 2 | `get_session_summary` | Dig into errors / network failures |
-| 3 | `get_events` / `get_network` | No new logs → ask user to reproduce; use `since`; for plaintext/layout/cookies → mobile-inspect |
-| 4 | `query_app_logs` | 503/504, write failures, relay crash hints |
-| 5 | `inspect_selector` / `execute_script` / `run_command` | Repro or DOM evidence |
+| 1 | `list_sessions`，选 `connected: true` | 查 wss URL、局域网 IP，先在 Eruda 里连接 |
+| 2 | `get_session_summary` | 深挖 error / network 失败 |
+| 3 | `get_events` / `get_network` | 无新日志 → 请用户复现；用 `since`；明文/布局/Cookie → mobile-inspect |
+| 4 | `query_app_logs` | 503/504、写入失败、relay 崩溃线索 |
+| 5 | `inspect_selector` / `execute_script` / `run_command` | 复现或 DOM 证据 |
 
-Search in session: `get_events` with `q` (whitespace AND tokens). Older history: `before` (timestamp).
+会话内搜索：`get_events` 的 `q`（空白分词 AND）。更早历史：`before`（时间戳）。
 
-## MCP config
+## MCP 配置
 
-Copy JSON from Dashboard `#/skills` per platform, or `GET /api/ai/agents`.
+按平台从 Dashboard `#/skills` 复制 JSON，或 `GET /api/ai/agents`。
 
-`ERUDA_AI_RELAY_URL` must reach relay **`/api` at the origin root**.
+`ERUDA_AI_RELAY_URL` 必须能访问源站根路径的 **`/api`**。
 
-Platform paths: [references/agent-platforms.md](references/agent-platforms.md).
+各平台路径：[references/agent-platforms.md](references/agent-platforms.md)（英文参考）。
 
-## Tools (summary)
+## 工具（摘要）
 
-See [references/capabilities-summary.md](references/capabilities-summary.md) and live `GET /api/ai/capabilities`.
+见 [references/capabilities-summary.md](references/capabilities-summary.md) 与线上 `GET /api/ai/capabilities`。
 
-| Tool | Typical use |
+| 工具 | 典型用途 |
 | --- | --- |
-| `list_sessions` | Find sessionId |
-| `get_events` | Device console / errors |
-| `get_network` | Native-HTTP plaintext pairs |
-| `get_session_summary` | Quick triage |
-| `query_app_logs` | Relay server logs |
-| `inspect_selector` | Layout / styles |
-| `execute_script` | Controlled eval |
+| `list_sessions` | 找 sessionId |
+| `get_events` | 真机 console / 错误 |
+| `get_network` | Native-HTTP 明文对 |
+| `get_session_summary` | 快速分诊 |
+| `query_app_logs` | Relay 服务端日志 |
+| `inspect_selector` | 布局 / 样式 |
+| `execute_script` | 受控 eval |
 | `run_command` | reload / navigate |
-| `clear_session_events` | Clear dirty buffer (confirm with user) |
+| `clear_session_events` | 清空脏缓冲（须用户同意） |
 
-## Dashboard vs MCP
+## Dashboard 与 MCP
 
-- **Dashboard** (`#/sessions`): human tailing, SSE, `q` search, clear session.
-- **MCP + skills**: automated log read, API parsing, fix suggestions.
+- **Dashboard**（`#/sessions`）：人工 tail、SSE、`q` 搜索、清会话。
+- **MCP + Skill**：自动读日志、解析 API、给出修复建议。
 
-## Do not
+## 禁止
 
-- Claim device logs without a connected session
-- Use `query_app_logs` as business API responses
-- Call `clear_session_events` without user consent
+- 无已连接会话却声称有真机日志
+- 把 `query_app_logs` 当业务 API 响应
+- 未经用户同意调用 `clear_session_events`

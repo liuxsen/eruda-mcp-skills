@@ -30,6 +30,8 @@ npx skills add liuxsen/eruda-mcp-skills --list
 
 The relay Dashboard `#/skills` page loads `manifest.json`, `capabilities.json`, `agents.json`, and SKILL previews from this repo via `raw.githubusercontent.com` (override with `ERUDA_MCP_SKILLS_*` on the server).
 
+Each skill folder ships **`SKILL.md` (Chinese, default for `skills` CLI install)** and **`SKILL.en.md` (English)**. Dashboard preview picks the file from the `locale` query (`zh` → `SKILL.md`, `en` → `SKILL.en.md`).
+
 ## License
 
 MIT

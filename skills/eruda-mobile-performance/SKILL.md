@@ -1,76 +1,76 @@
 ---
 name: eruda-mobile-performance
 description: >-
-  Use eruda-ai MCP to measure mobile H5/WebView performance: slow Native-HTTP and fetch/XHR,
-  page load timing, errors, and optional in-page Web Vitals. Use when the user mentions lag,
-  jank, slow API, white screen, LCP/FCP, long tasks, login flow slow, or eruda performance.
+  用 eruda-ai MCP 衡量移动端 H5/WebView 性能：慢 Native-HTTP 与 fetch/XHR、页面加载计时、
+  错误与可选页内 Web Vitals。用户提到卡顿、掉帧、慢 API、白屏、LCP/FCP、长任务、
+  登录慢或 eruda 性能时使用。
 disable-model-invocation: true
 ---
 
-# Mobile debug · performance (eruda-ai MCP)
+# 移动端调试 · 性能（eruda-ai MCP）
 
-Source: [eruda-mcp-skills](https://github.com/liuxsen/eruda-mcp-skills) — bundled with **`eruda-mcp-workflow`** (`npx skills add liuxsen/eruda-mcp-skills`).
+来源：[eruda-mcp-skills](https://github.com/liuxsen/eruda-mcp-skills) — 与 **`eruda-mcp-workflow`** 捆绑（`npx skills add liuxsen/eruda-mcp-skills`）。
 
-**Part of the Eruda MCP workflow:** Confirm **connected** session via **eruda-mcp-workflow** first. For API plaintext or layout fixes, hand off to **eruda-mobile-inspect** after triage.
+**Eruda MCP 工作流的一部分：** 先经 **eruda-mcp-workflow** 确认 **已连接** 会话。分诊后若要 API 明文或布局修复，再交 **eruda-mobile-inspect**。
 
-## When to use
+## 何时使用
 
-| Symptom | Mode |
+| 现象 | 模式 |
 | --- | --- |
-| Slow requests, waterfall, failed calls | **Network mode** |
-| White screen, slow route, heavy assets | **Page timing mode** |
-| Stalls / frozen UI after tap | **Jank mode** (Long Task + slow serial Native) |
+| 慢请求、瀑布、失败调用 | **Network 模式** |
+| 白屏、慢路由、重资源 | **Page 计时模式** |
+| 点击后停滞 / UI 冻结 | **Jank 模式**（Long Task + 慢串行 Native） |
 
-Tools and wiring: [references/mcp-prereq.md](references/mcp-prereq.md). Default thresholds: [references/performance-thresholds.md](references/performance-thresholds.md).
+工具与接线：[references/mcp-prereq.md](references/mcp-prereq.md)。默认阈值：[references/performance-thresholds.md](references/performance-thresholds.md)。
 
-## Prerequisites
+## 前置条件
 
-1. `list_sessions` → **connected** `sessionId`
-2. Optional: `clear_session_events` with user consent to get a clean window
-3. Ask the user to **reproduce once** on device (login, OTP, captcha, navigation)
-4. Pull data in parallel when useful:
-   - `get_events`: `types=network,error,consoleBundle`, `limit` 300–500, incremental `since`
-   - `get_network`: `failedOnly=false` (Native-HTTP pairs with `ts` → `outputTs`)
+1. `list_sessions` → **connected** 的 `sessionId`
+2. 可选：用户同意后 `clear_session_events` 获得干净窗口
+3. 请用户在真机上 **复现一次**（登录、OTP、验证码、跳转）
+4. 需要时并行拉数：
+   - `get_events`：`types=network,error,consoleBundle`，`limit` 300–500，增量 `since`
+   - `get_network`：`failedOnly=false`（Native-HTTP 对含 `ts` → `outputTs`）
 
 ---
 
-## Deliverable template (fixed)
+## 交付物模板（固定）
 
-Never dump raw event JSON pages. Use:
+禁止整页原始事件 JSON。使用：
 
 ```markdown
-# Performance snapshot · {sessionId} · {pageUrl}
+# 性能快照 · {sessionId} · {pageUrl}
 
-| Dimension | Finding | Severity |
+| 维度 | 发现 | 严重度 |
 | --- | --- | --- |
-| Native-HTTP | P95 {ms} · slowest `{path}` | warn/critical |
-| H5 network | {count} fetch/XHR · slowest `{url}` | … |
-| Errors | {n} unhandled / console error | … |
-| Page (if sampled) | FCP/LCP/DCL | … |
+| Native-HTTP | P95 {ms} · 最慢 `{path}` | warn/critical |
+| H5 network | {count} fetch/XHR · 最慢 `{url}` | … |
+| Errors | {n} 未处理 / console error | … |
+| Page（若采样） | FCP/LCP/DCL | … |
 
-## Top slow calls
+## 最慢调用 Top
 
-| Source | Target | ms | code | Note |
+| 来源 | 目标 | ms | code | 备注 |
 | --- | --- | --- | --- | --- |
-| native-http | /loan/… | 2400 | 0 | serial before OTP |
+| native-http | /loan/… | 2400 | 0 | OTP 前串行 |
 
-## Likely cause
+## 可能原因
 
-(One paragraph: serial Native, main-thread block, SSR asset, captcha SDK, etc.)
+（一段：串行 Native、主线程阻塞、SSR 资源、验证码 SDK 等）
 
-## Suggested next step
+## 建议下一步
 
-(One concrete check: code path, network strip, `inspect_selector`, or mobile-inspect API row)
+（一条具体动作：代码路径、network strip、`inspect_selector` 或 mobile-inspect API 行）
 ```
 
 ---
 
-## Network mode
+## Network 模式
 
-### Steps
+### 步骤
 
-1. `get_events` (`network`, `error`, `consoleBundle`) + `get_network`
-2. Aggregate with the script (preferred):
+1. `get_events`（`network`、`error`、`consoleBundle`）+ `get_network`
+2. 优先用脚本聚合：
 
 ```bash
 node .cursor/skills/eruda-mobile-performance/scripts/aggregate-performance.mjs \
@@ -78,49 +78,49 @@ node .cursor/skills/eruda-mobile-performance/scripts/aggregate-performance.mjs \
   --network network.json
 ```
 
-`events.json` = full `get_events` payload; `network.json` = full `get_network` payload (`{ "calls": [...] }`). Omit `--network` if only H5 `fetch` matters.
+`events.json` = `get_events` 全文；`network.json` = `get_network` 全文（`{ "calls": [...] }`）。只关心 H5 `fetch` 时可省略 `--network`。
 
-3. Mark **warn** / **critical** using [performance-thresholds.md](references/performance-thresholds.md)
-4. Flag **serial chains**: same `pageUrl`, Native paths where `call[i].ts < call[i-1].outputTs` (overlap gap &lt; 50ms)
+3. 按 [performance-thresholds.md](references/performance-thresholds.md) 标 **warn** / **critical**
+4. 标 **串行链**：同 `pageUrl`，Native 路径满足 `call[i].ts < call[i-1].outputTs`（重叠间隔 &lt; 50ms）
 
-### Sources
+### 来源
 
-| Source | Where | Duration |
+| 来源 | 位置 | 耗时 |
 | --- | --- | --- |
 | Native bridge | `get_network` → `calls[]` | `outputTs - ts` |
-| H5 fetch/XHR | `get_events` → `type=network`, `phase=response` | `durationMs` |
-| Bundles | `consoleBundle` `bundleKind=native-http` | `endTs - ts` |
+| H5 fetch/XHR | `get_events` → `type=network`，`phase=response` | `durationMs` |
+| Bundle | `consoleBundle` `bundleKind=native-http` | `endTs - ts` |
 
-Indonesia SSR/WebView: treat **Native-HTTP as primary**; H5 `network` is often sparse.
-
----
-
-## Page timing mode
-
-1. Confirm connected; note `pageUrl` from latest `meta` or user
-2. `execute_script` — use the snippet in [references/collect-page-timing.js](references/collect-page-timing.js) (copy body only; keep return value small)
-3. Merge snippet output into the snapshot table (FCP, DCL, load, top slow `resource` entries)
-
-If `navigation` is empty (SPA soft route), use `since` on events around the navigation instead of relying on full document load.
+印尼 SSR/WebView：**以 Native-HTTP 为主**；H5 `network` 常稀疏。
 
 ---
 
-## Jank mode
+## Page 计时模式
 
-1. Reproduce the tap that freezes UI
-2. `execute_script` with Long Task observer snippet from [references/collect-long-tasks.js](references/collect-long-tasks.js) **before** reproduce, or use the one-shot `longtask` buffer if already installed
-3. Cross-check **Network mode** for overlapping slow Native during the same `since` window
-4. Output: count of long tasks (&gt;50ms), max duration, overlap with slowest Native path
+1. 确认已连接；从最新 `meta` 或用户处记 `pageUrl`
+2. `execute_script` — 用 [references/collect-page-timing.js](references/collect-page-timing.js) 片段（只拷函数体；保持返回值小）
+3. 将片段输出并入快照表（FCP、DCL、load、慢 `resource` Top）
+
+若 `navigation` 为空（SPA 软路由），用该跳转附近的 `since` 事件，勿依赖整页 load。
 
 ---
 
-## Do not
+## Jank 模式
 
-- Report timings without a connected session or fresh reproduce window
-- Paste full `responsePreview` / API bodies (performance skill is timing-focused; use mobile-inspect for payloads)
-- List more than **10** slow rows in chat (script may keep more internally)
-- Run heavy profiling loops in `execute_script` on production without user consent
+1. 复现导致 UI 冻结的点击
+2. 复现前用 [references/collect-long-tasks.js](references/collect-long-tasks.js) 的 Long Task 观察片段 `execute_script`，或已装的一次性 `longtask` 缓冲
+3. 用同 `since` 窗口的 **Network 模式** 对照重叠慢 Native
+4. 输出：长任务数（&gt;50ms）、最大耗时、与最慢 Native 路径的重叠
 
-## Maintainer evals
+---
 
-See `evals/evals.json` for sample user prompts.
+## 禁止
+
+- 无已连接会话或新复现窗口却报耗时
+- 粘贴完整 `responsePreview` / API body（性能 Skill 只关心耗时；载荷用 mobile-inspect）
+- 聊天列出超过 **10** 条慢行（脚本可内部保留更多）
+- 未经用户同意在生产 `execute_script` 跑重 profiling
+
+## 维护者 evals
+
+见 `evals/evals.json` 示例用户话术。

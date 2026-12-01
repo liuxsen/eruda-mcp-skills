@@ -4,7 +4,8 @@
   "publicBasePath": "/eruda-mcp",
   "pathPrefixNote": "On the public test domain, prefix every browser URL below with publicBasePath. The live value is echoed on GET /api/ai/capabilities (same key). eruda-ai MCP HTTP may still use origin-root /api when ERUDA_MCP_ROOT_API_ALIAS=1.",
   "workflow": {
-    "summary": "Dev operates H5 → eruda-ai WS uplink → eruda-server stores events; AI Agent uses eruda-ai MCP HTTP to read events and send commands. Install via npx skills add liuxsen/eruda-mcp-skills (workflow bundle): eruda-mcp-workflow for wiring/triage, eruda-mobile-inspect for API/style/cookie, eruda-mobile-performance for latency/jank after connected.",
+    "summary": "Device H5 → eruda-ai (WebSocket uplink) → eruda-server (JSONL + /api) → AI agent (eruda-ai MCP). Step 1 covers relay start + Agent MCP; complete steps 1–3, then @ skills under Skill use cases.",
+    "summaryZh": "真机 H5 → eruda-ai（WebSocket 上行）→ eruda-server（落库 + /api）→ AI Agent（eruda-ai MCP）。步骤 1 含启动中继与 Agent MCP；完成 1–3 后在「Skill 应用场景」中 @ 各套件。",
     "sessionData": "WebSocket uplink events → memory + data/event-logs/<date>/<sessionId>.jsonl",
     "serverLogs": "Winston daily files under logs/ — use query_app_logs, not get_events",
     "skills": [
@@ -63,8 +64,8 @@
     {
       "method": "GET",
       "path": "/api/skills/:slug/preview",
-      "query": ["path"],
-      "description": "Preview SKILL.md or a file under skills/<slug>/"
+      "query": ["path", "locale"],
+      "description": "Preview SKILL.md (zh default) / SKILL.en.md or a file under skills/<slug>/; locale=zh|en when path is omitted"
     },
     {
       "method": "GET",

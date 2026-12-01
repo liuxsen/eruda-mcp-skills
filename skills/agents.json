@@ -28,7 +28,7 @@
         "project": [".cursor/skills/<slug>/"],
         "user": ["~/.cursor/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add (workflow bundle); wiring @eruda-mcp-workflow, inspect @eruda-mobile-inspect, performance @eruda-mobile-performance"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     },
     {
       "id": "claude-code",
@@ -41,7 +41,7 @@
         "project": [".claude/skills/<slug>/"],
         "user": ["~/.claude/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add bundle; @eruda-mcp-workflow / @eruda-mobile-inspect / @eruda-mobile-performance"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     },
     {
       "id": "codex",
@@ -54,7 +54,7 @@
         "project": [".agents/skills/<slug>/", ".codex/skills/<slug>/"],
         "user": ["~/.codex/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add — workflow bundle (inspect + performance SKILL.md)"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     },
     {
       "id": "vscode-copilot",
@@ -67,7 +67,7 @@
         "project": [".github/skills/<slug>/", ".vscode/skills/<slug>/"],
         "user": []
       },
-      "skillInvoke": "npx skills add — workflow bundle; wiring, inspect, or performance SKILL.md"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     },
     {
       "id": "windsurf",
@@ -80,7 +80,7 @@
         "project": [".windsurf/skills/<slug>/"],
         "user": ["~/.codeium/windsurf/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add — workflow bundle; triage then inspect or performance"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     },
     {
       "id": "shared-agents",
@@ -93,7 +93,7 @@
         "project": [".agents/skills/<slug>/"],
         "user": ["~/.agents/skills/<slug>/"]
       },
-      "skillInvoke": "npx skills add (project .agents/skills); wiring vs inspect vs performance SKILL.md"
+      "skillInvoke": "@eruda-mcp-workflow · @eruda-mobile-inspect · @eruda-mobile-performance"
     }
   ]
 }

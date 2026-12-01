@@ -6,18 +6,24 @@
     {
       "slug": "eruda-mcp-workflow",
       "name": "Eruda MCP workflow",
+      "nameZh": "Eruda MCP 工作流",
       "description": "End-to-end wiring, MCP config, triage, and capability matrix; bundle includes mobile console inspection and performance (API/layout/cookies + latency/jank · H5/SSR/WebView)",
-      "version": "1.0.5",
+      "descriptionZh": "全链路接线、MCP 配置、分诊与能力矩阵；套件含移动端控制台检视与性能（API/布局/Cookie + 延迟/卡顿 · H5/SSR/WebView）",
+      "version": "1.0.6",
       "bundleIncludes": [
         {
           "slug": "eruda-mobile-inspect",
           "name": "Mobile console inspect",
-          "previewLabel": "Inspect"
+          "nameZh": "移动端控制台检视",
+          "previewLabel": "Inspect",
+          "previewLabelZh": "检视"
         },
         {
           "slug": "eruda-mobile-performance",
           "name": "Mobile performance",
-          "previewLabel": "Performance"
+          "nameZh": "移动端性能",
+          "previewLabel": "Performance",
+          "previewLabelZh": "性能"
         }
       ],
       "mcpTools": [
